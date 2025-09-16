@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        #grafico {
+            width: 50%;
+            height: 80%;
+        }
+    </style>
+    <title>Gráfico de Poder</title>
+</head>
+<body>
+    Força: <input type="text" name="forca" id="forca"><br>
+    Inteligência: <input type="text" name="inteligencia" id="inteligencia"><br>
+    Velocidade: <input type="text" name="velocidade" id="velocidade"><br>
+    Durabilidade: <input type="text" name="durabilidade" id="durabilidade"><br>
+    Habilidade de Combate: <input type="text" name="combate" id="combate"><br>
+    Projeção de Energia: <input type="text" name="energia" id="energia"><br>
+    <button id="geragrafico">Gerar gráfico</button><br><br><br><br><hr><br><br>
+    <div id="grafico">
+        <canvas id="chart"></canvas>
+    </div>
+    <script>
+        niveis = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS', 'X']
+        chart = new Chart(document.getElementById("chart").getContext("2d"), {
+            type: "bar",
+            data: {
+                labels: ["Força", "Inteligência", "Velocidade", "Durabilidade", "Habilidades de Combate", "Projeção de Energia"],
+                datasets: [{
+                    label: "Atributos",
+                    data: [0, 0, 0, 0, 0, 0],
+                    backgroundColor: ['rgba(255, 99, 132, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(255, 205, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(153, 102, 255, 1)'],
+                }]
+            },
+            options: {
+                indexAxis: "y",
+                responsive: true,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 10,
+                        ticks: {
+                            callback: function(value) {
+                                return niveis[value-1];
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: "Atributos"
+                    }
+                }
+            }
+        });
+        document.getElementById("geragrafico").onclick = () => {
+            frc = document.getElementById("forca").value.toUpperCase();
+            itl = document.getElementById("inteligencia").value.toUpperCase();
+            vel = document.getElementById("velocidade").value.toUpperCase();
+            dur = document.getElementById("durabilidade").value.toUpperCase();
+            com = document.getElementById("combate").value.toUpperCase();
+            enr = document.getElementById("energia").value.toUpperCase();
+
+            atributos = [frc, itl, vel, dur, com, enr];
+            valido = true;
+
+            atributos.forEach((a) => {
+                if (a != "F" && a != "E" && a != "D" && a != "C" && a != "B" && a != "A" && a != "S" && a != "SS" && a != "SSS" && a != "X") {
+                    valido = false;
+                }
+            });
+
+            if (valido) {
+                valores = [];
+                atributos.forEach((a) => {
+                    novo = 0;
+                    switch (a) {
+                        case "X":
+                            novo++;
+                        case "SSS":
+                            novo++;
+                        case "SS":
+                            novo++;
+                        case "S":
+                            novo++;
+                        case "A":
+                            novo++;
+                        case "B":
+                            novo++;
+                        case "C":
+                            novo++;
+                        case "D":
+                            novo++;
+                        case "E":
+                            novo++;
+                        case "F":
+                            novo++;
+                    }
+                    valores.push(novo);
+                })
+                
+                chart.data.datasets[0].data = valores;
+                chart.update();
+            } else {
+                alert("Valores digitados incorretamente.")
+            }
+        }
+    </script>
+</body>
+</html>
